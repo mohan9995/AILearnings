@@ -1,12 +1,18 @@
-# AI Lab Academy
+# AI Lab Academy — V2.1
 
 An original, self-paced 24-week AI/ML curriculum and interactive static learning platform. No API key or server required. The Python editor supports live browser execution and export; full native frameworks can also use a local Python environment or Colab. Progress, notes, and code changes are stored locally in the browser and can be exported/imported through My notebook.
+
+## V2.1: mastery-based learning
+
+Every module has a flexible, activity-by-activity effort range, detailed explanations, a worked example, a scenario lab, guided and independent Python practice, a ten-question mastery quiz (8/10 to pass), and a concrete project with sample outcomes and a rubric. Existing browser progress is retained; new project work and independent code are saved separately. The estimates are not mandatory deadlines.
 
 ## Run or host
 Open index.html in a browser or serve this directory with `python -m http.server 8000`. To host on your own subdomain, upload these files to a static host, configure that host's custom-domain feature, then add the host-provided DNS record at your DNS provider. HTTPS should be enabled. Do not expose private materials unintentionally. External video/documentation links remain with their respective owners.
 
 ## Editing
 - course.js: original lesson data, examples, exercises and quizzes.
+- mastery.js: V2.1 curriculum expansions, scenario cases, independent exercises, quizzes and project briefs.
+- mastery-ui.js: effort plan, expanded learning panels, scenario interaction and project journal.
 - labs.js: standalone interactive visual simulations.
 - app.js: navigation, rendering, progress, notes, notebook exports.
 - style.css: responsive styles.
