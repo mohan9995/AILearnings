@@ -1,12 +1,29 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A hands-on beginner-to-applied-engineer AI and machine learning course."><title>AI Lab Academy — Your learning workspace</title><link rel="stylesheet" href="style.css?v=2.1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A hands-on beginner-to-applied-engineer AI and machine learning course."><title>AI Lab Academy — Your learning workspace</title><link rel="stylesheet" href="style.css?v=2.1"><style>
+#foundation-checklist{box-sizing:border-box;width:min(900px,calc(100% - 24px));max-width:900px;max-height:90vh;max-height:90dvh;overflow:auto;padding:clamp(16px,3vw,32px);border:1px solid #94a3b844;border-radius:18px;background:var(--surface,#fff);color:var(--text,#172033);box-shadow:0 24px 80px #0f172a55}
+#foundation-checklist::backdrop{background:#0f172a99}
+#foundation-checklist .fc-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#foundation-checklist h2{font-size:clamp(20px,4vw,27px);margin:0 0 8px;line-height:1.25}
+#foundation-checklist p{margin:0 0 14px;line-height:1.55}
+#foundation-checklist .fc-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}
+#foundation-checklist progress{width:100%;height:12px;accent-color:#0d9488;margin:10px 0 19px}
+#foundation-checklist .fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#foundation-checklist .fc-group{min-width:0;border:1px solid #94a3b855;border-radius:12px;padding:14px}
+#foundation-checklist .fc-group h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;margin:0 0 10px}
+#foundation-checklist .fc-count{white-space:nowrap;font-size:12px;font-weight:500}
+#foundation-checklist label{display:flex;align-items:flex-start;gap:10px;padding:7px 0;cursor:pointer;font-size:14px;line-height:1.4}
+#foundation-checklist input[type=checkbox]{margin:2px 0 0;width:18px;height:18px;flex:0 0 18px;accent-color:#0d9488;cursor:pointer;padding:0}
+#foundation-checklist label:has(input:checked) span{text-decoration:line-through;opacity:.7}
+#foundation-checklist .fc-note{margin-top:16px;font-size:13px}
+@media(max-width:640px){#foundation-checklist .fc-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
  <a class="brand" href="#home"><span class="logo"><span></span><span></span><span></span><span></span></span><span>AI Lab <strong>Academy</strong><small>YOUR LEARNING WORKSPACE</small></span></a>
  <nav class="nav" aria-label="Main navigation">
- <a href="#home" data-nav="home"><span>⌂</span> Overview</a><a href="#roadmap" data-nav="roadmap"><span>▤</span> Course roadmap</a><a href="#labs" data-nav="labs"><span>◉</span> Interactive labs</a><a href="#resources" data-nav="resources"><span>▷</span> Videos & resources</a><a href="#notes" data-nav="notes"><span>▱</span> My notebook</a></nav>
+ <a href="#home" data-nav="home"><span>⌂</span> Overview</a><a href="#roadmap" data-nav="roadmap"><span>▤</span> Course roadmap</a><a href="#labs" data-nav="labs"><span>◉</span> Interactive labs</a><a href="#resources" data-nav="resources"><span>▷</span> Videos & resources</a><a href="#notes" data-nav="notes"><span>▱</span> My notebook</a><a href="#foundation-checklist" id="fc-open" aria-haspopup="dialog"><span>☑</span> ML foundation checklist</a></nav>
  <div class="side-label">CURRICULUM <span>24 modules</span></div><div id="phases"></div>
  <div class="side-bottom"><span class="avatar">L</span><span>Learner<small>Self-paced learner</small></span></div>
 </aside>
@@ -18,4 +35,46 @@
 </div>
 <dialog id="search-dialog"><div class="dialog-head"><h2>Find a lesson</h2><button class="ghost" id="close-search">Close</button></div><input id="search-input" placeholder="Try regression, Python, or agents…" aria-label="Search all lessons"><div id="search-results"></div></dialog>
 <script src="course.js?v=2.1"></script><script src="labs.js?v=2.1"></script><script src="python-runner.js?v=2.1"></script><script src="mastery.js?v=2.1"></script><script src="mastery-ui.js?v=2.1"></script><script src="app.js?v=2.1"></script>
+<dialog id="foundation-checklist" aria-labelledby="fc-title">
+<div class="fc-heading"><div><h2 id="fc-title">ML foundation checklist</h2><p>Build a strong Python-based foundation before moving deeper into Generative AI. Mark a topic complete when you understand its purpose and can explain or practice it.</p></div><button type="button" class="ghost" id="fc-close" autofocus>Close</button></div>
+<div class="fc-summary"><span id="fc-progress-text" aria-live="polite">0 / 33 topics</span><span id="fc-percent">0%</span></div>
+<progress id="fc-progress" max="33" value="0" aria-label="Foundation checklist completion"></progress>
+<div class="fc-grid"><section class="fc-group"><h3>Data preparation <span class="fc-count">0 / 4</span></h3><label><input type="checkbox" value="0-0"><span>Handling missing data</span></label><label><input type="checkbox" value="0-1"><span>Encoding categorical data</span></label><label><input type="checkbox" value="0-2"><span>Feature scaling</span></label><label><input type="checkbox" value="0-3"><span>Training and testing datasets</span></label></section><section class="fc-group"><h3>Regression <span class="fc-count">0 / 6</span></h3><label><input type="checkbox" value="1-0"><span>Simple Linear Regression</span></label><label><input type="checkbox" value="1-1"><span>Multiple Linear Regression</span></label><label><input type="checkbox" value="1-2"><span>Polynomial Regression</span></label><label><input type="checkbox" value="1-3"><span>Support Vector Regression</span></label><label><input type="checkbox" value="1-4"><span>Decision Tree Regression</span></label><label><input type="checkbox" value="1-5"><span>Random Forest Regression</span></label></section><section class="fc-group"><h3>Classification <span class="fc-count">0 / 7</span></h3><label><input type="checkbox" value="2-0"><span>Logistic Regression</span></label><label><input type="checkbox" value="2-1"><span>K-Nearest Neighbors (KNN)</span></label><label><input type="checkbox" value="2-2"><span>Support Vector Machine (SVM)</span></label><label><input type="checkbox" value="2-3"><span>Kernel SVM</span></label><label><input type="checkbox" value="2-4"><span>Naive Bayes</span></label><label><input type="checkbox" value="2-5"><span>Decision Tree</span></label><label><input type="checkbox" value="2-6"><span>Random Forest</span></label></section><section class="fc-group"><h3>Unsupervised learning <span class="fc-count">0 / 3</span></h3><label><input type="checkbox" value="3-0"><span>K-Means Clustering</span></label><label><input type="checkbox" value="3-1"><span>Hierarchical Clustering</span></label><label><input type="checkbox" value="3-2"><span>Association Rule Learning</span></label></section><section class="fc-group"><h3>Additional ML foundations <span class="fc-count">0 / 8</span></h3><label><input type="checkbox" value="4-0"><span>Reinforcement Learning basics</span></label><label><input type="checkbox" value="4-1"><span>Natural Language Processing basics</span></label><label><input type="checkbox" value="4-2"><span>Principal Component Analysis (PCA)</span></label><label><input type="checkbox" value="4-3"><span>Model evaluation metrics</span></label><label><input type="checkbox" value="4-4"><span>Overfitting and underfitting</span></label><label><input type="checkbox" value="4-5"><span>Cross-validation</span></label><label><input type="checkbox" value="4-6"><span>Hyperparameter tuning</span></label><label><input type="checkbox" value="4-7"><span>Ensemble learning and boosting</span></label></section><section class="fc-group"><h3>Deep learning <span class="fc-count">0 / 5</span></h3><label><input type="checkbox" value="5-0"><span>Artificial Neural Networks (ANN)</span></label><label><input type="checkbox" value="5-1"><span>Convolutional Neural Networks (CNN)</span></label><label><input type="checkbox" value="5-2"><span>Recurrent Neural Networks (RNN)</span></label><label><input type="checkbox" value="5-3"><span>Attention mechanism</span></label><label><input type="checkbox" value="5-4"><span>Transformers</span></label></section></div>
+<p class="fc-note" id="fc-save-note">Your progress is saved on this browser/device, separately from course XP and module completion. This is a recommended learning checklist, not a strict prerequisite for Generative AI.</p>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('foundation-checklist');
+  const link = document.getElementById('fc-open');
+  const inputs = Array.from(dialog.querySelectorAll('input[type=checkbox]'));
+  const storageKey = 'ai-lab-academy-foundation-checklist-v1';
+  const showStorageWarning = () => { document.getElementById('fc-save-note').textContent = 'Browser storage is unavailable. Checklist changes will last only for this visit.'; };
+  function renderProgress() {
+    const done = inputs.filter(input => input.checked).length;
+    document.getElementById('fc-progress').value = done;
+    document.getElementById('fc-progress-text').textContent = done + ' / ' + inputs.length + ' topics completed';
+    document.getElementById('fc-percent').textContent = Math.round(done / inputs.length * 100) + '%';
+    dialog.querySelectorAll('.fc-group').forEach(group => {
+      const items = Array.from(group.querySelectorAll('input[type=checkbox]'));
+      group.querySelector('.fc-count').textContent = items.filter(input => input.checked).length + ' / ' + items.length;
+    });
+  }
+  function loadProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (Array.isArray(saved)) inputs.forEach(input => { input.checked = saved.includes(input.value); });
+    } catch (_) { showStorageWarning(); }
+    renderProgress();
+  }
+  dialog.addEventListener('change', event => {
+    if (!inputs.includes(event.target)) return;
+    try { localStorage.setItem(storageKey, JSON.stringify(inputs.filter(input => input.checked).map(input => input.value))); }
+    catch (_) { showStorageWarning(); }
+    renderProgress();
+  });
+  link.addEventListener('click', event => { event.preventDefault(); loadProgress(); if (!dialog.open) dialog.showModal(); });
+  document.getElementById('fc-close').addEventListener('click', () => dialog.close());
+  loadProgress();
+})();
+</script>
 </body></html>
